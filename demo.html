@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurum — Fine Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD6;
+    --dark: #0E0C09;
+    --dark-2: #1A1710;
+    --dark-3: #252118;
+    --cream: #F7F2E8;
+    --cream-2: #EDE5D2;
+    --text-muted: #9A8E7A;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(14,12,9,0.95);
+    backdrop-filter: blur(12px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-2);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-reserve {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-reserve:hover { background: var(--gold); color: var(--dark); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1px; background: var(--cream); display: block; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; min-height: 600px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      linear-gradient(180deg, transparent 50%, var(--dark) 100%);
+    z-index: 1;
+  }
+  /* Decorative grain overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: 2;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80') center/cover no-repeat;
+    opacity: 0.25;
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative; z-index: 3;
+    text-align: center;
+    animation: fadeUp 1.2s ease both;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+  }
+  .hero-ctas { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--cream-2);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .hero-scroll span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+    padding: 1.5rem 0;
+  }
+  .divider-line { height: 1px; flex: 1; max-width: 80px; background: rgba(201,168,76,0.3); }
+  .divider-diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 3/4;
+    object-fit: cover;
+    filter: sepia(20%) brightness(0.85);
+    display: block;
+  }
+  .about-img-frame {
+    position: absolute; top: -1.5rem; right: -1.5rem;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(201,168,76,0.3);
+    pointer-events: none;
+  }
+  .about-year {
+    position: absolute; bottom: -1.5rem; left: -1.5rem;
+    font-family: var(--serif);
+    font-size: 6rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .about-text {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+    margin-top: 2.5rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ── MENU PREVIEW ── */
+  #menu {
+    background: var(--dark-2);
+    padding: 8rem 4rem;
+  }
+  .menu-header {
+    text-align: center;
+    max-width: 600px; margin: 0 auto 5rem;
+  }
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 0; margin-bottom: 4rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .tab-btn {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: none; border: none;
+    padding: 0.8rem 2rem;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover { color: var(--cream); }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
+    max-width: 960px; margin: 0 auto;
+  }
+  .menu-item {
+    padding: 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    border-right: 1px solid rgba(201,168,76,0.08);
+    transition: background 0.3s;
+  }
+  .menu-item:nth-child(2n) { border-right: none; }
+  .menu-item:nth-last-child(-n+2) { border-bottom: none; }
+  .menu-item:hover { background: rgba(201,168,76,0.04); }
+  .menu-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+  .menu-item-name {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--cream);
+  }
+  .menu-item-price {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    white-space: nowrap;
+    margin-left: 1rem;
+  }
+  .menu-item-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.7; }
+  .menu-item-tag {
+    display: inline-block;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.15rem 0.5rem;
+    margin-top: 0.7rem;
+  }
+  .menu-pane { display: none; }
+  .menu-pane.active { display: block; }
+  .menu-cta-wrap { text-align: center; margin-top: 3.5rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    padding: 8rem 0;
+    overflow: hidden;
+  }
+  .experience-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 4rem;
+  }
+  .exp-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
+    margin-top: 4rem;
+  }
+  .exp-card {
+    position: relative; aspect-ratio: 3/4; overflow: hidden;
+    cursor: pointer;
+  }
+  .exp-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.5) sepia(20%);
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+  .exp-card:hover img { transform: scale(1.05); filter: brightness(0.35) sepia(30%); }
+  .exp-card-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(14,12,9,0.8) 0%, transparent 60%);
+  }
+  .exp-num {
+    font-family: var(--serif);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .exp-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .exp-sub { font-size: 0.72rem; color: var(--text-muted); }
+  .exp-hover-text {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2.5rem;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .exp-card:hover .exp-hover-text { opacity: 1; }
+  .exp-hover-text p { font-size: 0.82rem; line-height: 1.8; color: var(--cream-2); text-align: center; }
+
+  /* ── CHEF ── */
+  #chef {
+    background: var(--dark-3);
+    padding: 8rem 4rem;
+  }
+  .chef-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 5fr 4fr; gap: 6rem; align-items: center;
+  }
+  .chef-img-wrap { position: relative; }
+  .chef-img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top;
+    filter: sepia(15%) brightness(0.85);
+  }
+  .chef-badge {
+    position: absolute; bottom: 2rem; right: -2rem;
+    width: 120px; height: 120px;
+    background: var(--dark);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.3rem;
+  }
+  .chef-badge-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .chef-badge-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .chef-quote {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream-2);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--gold);
+  }
+  .chef-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .chef-title-text { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .chef-bio { font-size: 0.85rem; line-height: 1.9; color: var(--text-muted); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 8rem 4rem;
+    text-align: center;
+  }
+  .testimonials-inner { max-width: 1100px; margin: 0 auto; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+    margin-top: 4rem;
+  }
+  .testi-card {
+    background: var(--dark-2);
+    padding: 2.5rem;
+    border: 1px solid rgba(201,168,76,0.1);
+    text-align: left;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(201,168,76,0.3); }
+  .testi-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.3em; margin-bottom: 1.2rem; }
+  .testi-text {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream-2);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .testi-author { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .testi-press {
+    display: flex; gap: 2rem; justify-content: center; align-items: center;
+    margin-top: 4rem; padding-top: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    flex-wrap: wrap;
+  }
+  .press-item {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(201,168,76,0.4);
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .press-item:hover { color: rgba(201,168,76,0.8); }
+
+  /* ── RESERVATION ── */
+  #reservation {
+    background: var(--dark-2);
+    padding: 8rem 4rem;
+  }
+  .reservation-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .reservation-inner .section-title { margin-bottom: 0.8rem; }
+  .reservation-inner .about-text { margin-bottom: 3rem; }
+  .res-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; text-align: left; }
+  .res-form .full-width { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .form-control {
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--cream);
+    padding: 0.85rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    appearance: none;
+  }
+  .form-control:focus { border-color: var(--gold); }
+  .form-control option { background: var(--dark-3); }
+  .form-submit-wrap { grid-column: 1 / -1; text-align: center; margin-top: 1rem; }
+  .btn-submit {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 1.1rem 3.5rem;
+    border: none; cursor: pointer;
+    font-family: var(--sans);
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── GALLERY STRIP ── */
+  #gallery {
+    display: flex; overflow: hidden; gap: 2px;
+  }
+  .gallery-item {
+    flex: 0 0 calc(100% / 5);
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.7) sepia(20%);
+    transition: transform 0.6s, filter 0.5s;
+  }
+  .gallery-item:hover img { transform: scale(1.06); filter: brightness(0.9) sepia(5%); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 5rem 4rem 3rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem;
+    max-width: 1200px; margin: 0 auto 4rem;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    display: block; margin-bottom: 1rem;
+  }
+  .footer-tagline { font-size: 0.75rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+  .footer-social { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.7rem; }
+  .footer-col ul li a {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-col address { font-style: normal; font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.7rem; color: rgba(154,142,122,0.5); letter-spacing: 0.05em; }
+  .footer-built {
+    font-size: 0.62rem;
+    color: rgba(154,142,122,0.35);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Mobile nav */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(14,12,9,0.97);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+  .mobile-close {
+    position: absolute; top: 2rem; right: 2rem;
+    font-size: 1.5rem; color: var(--gold);
+    background: none; border: none; cursor: pointer;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 1rem 2rem; }
+    .nav-links, .nav-reserve { display: none; }
+    .hamburger { display: flex; }
+    #about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .about-img-frame { display: none; }
+    #menu { padding: 5rem 2rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-item:nth-child(2n) { border-right: 1px solid rgba(201,168,76,0.08); }
+    .menu-item { border-right: none; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-card { aspect-ratio: 16/9; }
+    #chef { padding: 5rem 2rem; }
+    .chef-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .chef-badge { right: 1rem; bottom: 1rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+    #testimonials { padding: 5rem 2rem; }
+    #reservation { padding: 5rem 2rem; }
+    .res-form { grid-template-columns: 1fr; }
+    .gallery-item { flex: 0 0 50%; }
+    .gallery-item:last-child { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 0; }
+    footer { padding: 4rem 2rem 2rem; }
+    .hero-title { font-size: clamp(3.5rem, 15vw, 6rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">AURUM</a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#chef">Chef</a></li>
+    <li><a href="#testimonials">Press</a></li>
+  </ul>
+  <a href="#reservation" class="nav-reserve">Reserve a Table</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">Story</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#chef" onclick="closeMobile()">Chef</a>
+  <a href="#reservation" onclick="closeMobile()">Reserve</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2019 &nbsp;·&nbsp; Mumbai, India</p>
+    <h1 class="hero-title">AU<em>RUM</em></h1>
+    <p class="hero-sub">Where every plate is a poem</p>
+    <div class="hero-ctas">
+      <a href="#reservation" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-ghost">View the Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Aurum Restaurant Interior" class="about-img">
+    <div class="about-img-frame"></div>
+    <div class="about-year">2019</div>
+  </div>
+  <div>
+    <span class="section-label reveal">Our Story</span>
+    <h2 class="section-title reveal reveal-delay-1">A pursuit of the<br><em>extraordinary</em></h2>
+    <p class="about-text reveal reveal-delay-2">
+      Aurum — Latin for gold — was born from a singular obsession: to elevate Indian fine dining to its rightful place among the world's great cuisines. Nestled in the heart of Mumbai, our kitchen blends centuries-old regional traditions with the precision of modern European technique.
+    </p>
+    <p class="about-text reveal reveal-delay-2">
+      Every dish that leaves our kitchen is a meditation on heritage, sourced from small farmers and artisan producers who share our belief that the finest ingredient is respect.
+    </p>
+    <div class="about-stats reveal reveal-delay-3">
+      <div>
+        <span class="stat-num">3</span>
+        <span class="stat-label">Michelin Stars</span>
+      </div>
+      <div>
+        <span class="stat-num">12</span>
+        <span class="stat-label">Awards Won</span>
+      </div>
+      <div>
+        <span class="stat-num">6</span>
+        <span class="stat-label">Years of Excellence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <span class="section-label">The Menu</span>
+    <h2 class="section-title">Crafted with <em>intention</em></h2>
+    <p class="about-text">Our tasting menu changes with the season — an eight-course journey through the subcontinent's finest flavours.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" data-tab="starters">Starters</button>
+    <button class="tab-btn" data-tab="mains">Mains</button>
+    <button class="tab-btn" data-tab="desserts">Desserts</button>
+    <button class="tab-btn" data-tab="beverages">Beverages</button>
+  </div>
+
+  <div class="menu-pane active" id="tab-starters">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Scallop &amp; Raw Mango</span>
+          <span class="menu-item-price">₹ 1,400</span>
+        </div>
+        <p class="menu-item-desc">Pan-seared scallop, Kerala raw mango foam, black sesame tuile, micro cilantro</p>
+        <span class="menu-item-tag">Chef's Signature</span>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Bone Marrow Naan</span>
+          <span class="menu-item-price">₹ 980</span>
+        </div>
+        <p class="menu-item-desc">Roasted marrow, pickled shallots, crispy capers, warm tandoor bread, truffle oil</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Amuse Bouche</span>
+          <span class="menu-item-price">Complimentary</span>
+        </div>
+        <p class="menu-item-desc">Chef's seasonal welcome — a daily expression of what the market gave us this morning</p>
+        <span class="menu-item-tag">Seasonal</span>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Lobster Bisque</span>
+          <span class="menu-item-price">₹ 1,650</span>
+        </div>
+        <p class="menu-item-desc">Goan spice-infused bisque, claw medallion, saffron cream, pappadum crisp</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-pane" id="tab-mains">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Wagyu Short Rib</span>
+          <span class="menu-item-price">₹ 4,800</span>
+        </div>
+        <p class="menu-item-desc">72-hour braised, makhani reduction, truffle potato cloud, crispy lotus stem</p>
+        <span class="menu-item-tag">Best Seller</span>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Stone Bass</span>
+          <span class="menu-item-price">₹ 3,200</span>
+        </div>
+        <p class="menu-item-desc">Kokum-glazed fillet, coconut-lemongrass broth, crispy rice cake, pickled sea beans</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Black Chickpea Risotto</span>
+          <span class="menu-item-price">₹ 2,100</span>
+        </div>
+        <p class="menu-item-desc">Kala chana slow-cooked risotto style, aged parmesan, black garlic oil, herb oil</p>
+        <span class="menu-item-tag">Vegetarian</span>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Lamb Rack</span>
+          <span class="menu-item-price">₹ 4,200</span>
+        </div>
+        <p class="menu-item-desc">Rajasthani spice crust, pomegranate jus, smoked aubergine, mint pearls</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-pane" id="tab-desserts">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Saffron Panna Cotta</span>
+          <span class="menu-item-price">₹ 920</span>
+        </div>
+        <p class="menu-item-desc">Kesar panna cotta, rose water gel, pistachio praline, gold leaf</p>
+        <span class="menu-item-tag">Chef's Signature</span>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Dark Chocolate Sphere</span>
+          <span class="menu-item-price">₹ 1,100</span>
+        </div>
+        <p class="menu-item-desc">70% Valrhona shell, cardamom mousse, chai caramel, warm toffee sauce poured tableside</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Mango Soufflé</span>
+          <span class="menu-item-price">₹ 850</span>
+        </div>
+        <p class="menu-item-desc">Alphonso mango, light as air, coconut sorbet, turmeric brittle (allow 18 minutes)</p>
+        <span class="menu-item-tag">Seasonal</span>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Petit Fours</span>
+          <span class="menu-item-price">₹ 480</span>
+        </div>
+        <p class="menu-item-desc">A daily selection of handmade chocolates, mithai, and sugar confections</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-pane" id="tab-beverages">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Wine Pairing — 8 Courses</span>
+          <span class="menu-item-price">₹ 6,500</span>
+        </div>
+        <p class="menu-item-desc">Curated by our sommelier — Old World and New World selections, each chosen for the dish</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Spiced Old Fashioned</span>
+          <span class="menu-item-price">₹ 1,200</span>
+        </div>
+        <p class="menu-item-desc">Aged single malt, house-made cardamom bitters, jaggery syrup, orange peel</p>
+        <span class="menu-item-tag">House Special</span>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Mocktail Flight</span>
+          <span class="menu-item-price">₹ 1,400</span>
+        </div>
+        <p class="menu-item-desc">A trio of seasonal non-alcoholic craft drinks, rotated weekly by our bar team</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Aged Champagne</span>
+          <span class="menu-item-price">₹ 3,800</span>
+        </div>
+        <p class="menu-item-desc">From our cellar — ask your server what is open this evening</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cta-wrap reveal">
+    <a href="#reservation" class="btn-primary">Book the Full Tasting Experience</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="experience-inner">
+    <div style="text-align:center; max-width: 600px; margin: 0 auto;" class="reveal">
+      <span class="section-label">The Experience</span>
+      <h2 class="section-title">Beyond the <em>plate</em></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <img src="https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?w=800&q=80" alt="Private Dining">
+        <div class="exp-card-content">
+          <span class="exp-num">01</span>
+          <h3 class="exp-title">Private Dining</h3>
+          <p class="exp-sub">Intimate rooms for up to 12 guests</p>
+        </div>
+        <div class="exp-hover-text">
+          <p>Host your most important celebrations in our three private dining rooms, each with a dedicated butler and bespoke menu.</p>
+        </div>
+      </div>
+      <div class="exp-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=800&q=80" alt="Chef's Table">
+        <div class="exp-card-content">
+          <span class="exp-num">02</span>
+          <h3 class="exp-title">Chef's Table</h3>
+          <p class="exp-sub">Watch the kitchen at work, live</p>
+        </div>
+        <div class="exp-hover-text">
+          <p>Six seats, once an evening. A front-row view into our kitchen and a personally guided journey through each course by Chef Arjun himself.</p>
+        </div>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&q=80" alt="Wine Cellar">
+        <div class="exp-card-content">
+          <span class="exp-num">03</span>
+          <h3 class="exp-title">Wine Cellar</h3>
+          <p class="exp-sub">1,200 labels from 22 countries</p>
+        </div>
+        <div class="exp-hover-text">
+          <p>Our cellar holds over 8,000 bottles. Request a private tasting tour — our sommelier will guide you through the collection before your meal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEF -->
+<section id="chef">
+  <div class="chef-inner">
+    <div class="chef-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800&q=80" alt="Chef Arjun Mehta" class="chef-img">
+      <div class="chef-badge">
+        <span class="chef-badge-num">18</span>
+        <span class="chef-badge-label">Years of Mastery</span>
+      </div>
+    </div>
+    <div>
+      <span class="section-label reveal">The Chef</span>
+      <blockquote class="chef-quote reveal reveal-delay-1">
+        "A dish is a conversation between the land, the cook, and the guest. My job is to make sure all three are heard."
+      </blockquote>
+      <p class="chef-name reveal reveal-delay-2">Chef Arjun Mehta</p>
+      <p class="chef-title-text reveal reveal-delay-2">Executive Chef &amp; Founder, Aurum</p>
+      <p class="chef-bio reveal reveal-delay-3">
+        Trained at Le Cordon Bleu Paris and honed under luminaries in London, Copenhagen, and Tokyo, Arjun returned to Mumbai with a singular mission — to build a kitchen that could speak to the world in India's own voice. His food is rooted in memory, elevated by technique, and always, unmistakably, alive.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <span class="section-label reveal">What Guests Say</span>
+    <h2 class="section-title reveal reveal-delay-1">Words that <em>warm us</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Wagyu short rib changed my understanding of what Indian cuisine can be. I've dined at three-star restaurants in Paris — Aurum belongs in that conversation."</p>
+        <span class="testi-author">Priya V. &nbsp;·&nbsp; Mumbai</span>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"We hosted our anniversary dinner in the private room. The team's attention to detail was extraordinary — flowers matched our wedding colours without us asking."</p>
+        <span class="testi-author">Rahul &amp; Shreya K. &nbsp;·&nbsp; Pune</span>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The chef's table is the most memorable meal I've had in India. Chef Arjun sat with us for twenty minutes explaining the story behind each dish. Extraordinary."</p>
+        <span class="testi-author">James W. &nbsp;·&nbsp; London</span>
+      </div>
+    </div>
+    <div class="testi-press">
+      <span class="press-item">Condé Nast Traveller</span>
+      <div class="divider-diamond" style="background:rgba(201,168,76,0.3)"></div>
+      <span class="press-item">The Hindu</span>
+      <div class="divider-diamond" style="background:rgba(201,168,76,0.3)"></div>
+      <span class="press-item">Forbes India</span>
+      <div class="divider-diamond" style="background:rgba(201,168,76,0.3)"></div>
+      <span class="press-item">Vogue India</span>
+      <div class="divider-diamond" style="background:rgba(201,168,76,0.3)"></div>
+      <span class="press-item">Eater</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div id="gallery">
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Dish">
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant">
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=600&q=80" alt="Plating">
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Interior">
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=600&q=80" alt="Dessert">
+  </div>
+</div>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="reservation-inner">
+    <span class="section-label reveal">Reservations</span>
+    <h2 class="section-title reveal reveal-delay-1">Join us for an<br><em>unforgettable evening</em></h2>
+    <p class="about-text reveal reveal-delay-2">We seat guests Tuesday through Sunday, 7:00 PM and 9:30 PM. For same-day reservations or parties above eight, please call us directly.</p>
+    <form class="res-form reveal reveal-delay-2" onsubmit="handleReservation(event)">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input type="text" class="form-control" placeholder="Arjun">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input type="text" class="form-control" placeholder="Mehta">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input type="tel" class="form-control" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-control">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Time</label>
+        <select class="form-control">
+          <option>7:00 PM</option>
+          <option>9:30 PM</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Guests</label>
+        <select class="form-control">
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>5–6 guests</option>
+          <option>7–8 guests</option>
+          <option>Private Dining (9+)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Occasion</label>
+        <select class="form-control">
+          <option>Select (optional)</option>
+          <option>Anniversary</option>
+          <option>Birthday</option>
+          <option>Business Dinner</option>
+          <option>Proposal</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label class="form-label">Special Requests</label>
+        <textarea class="form-control" rows="3" placeholder="Dietary requirements, seating preferences, or anything else we should know…" style="resize:vertical"></textarea>
+      </div>
+      <div class="form-submit-wrap">
+        <button type="submit" class="btn-submit">Confirm Reservation</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">AURUM</span>
+      <p class="footer-tagline">A pursuit of the extraordinary,<br>plated with reverence and<br>served with love.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">fb</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">The Menu</a></li>
+        <li><a href="#experience">Experiences</a></li>
+        <li><a href="#chef">The Chef</a></li>
+        <li><a href="#reservation">Reservations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Gift Vouchers</a></li>
+        <li><a href="#">Private Events</a></li>
+        <li><a href="#">Wine Cellar Tours</a></li>
+        <li><a href="#">Press &amp; Media</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Find Us</h4>
+      <address>
+        42 Napean Sea Road<br>
+        Malabar Hill<br>
+        Mumbai 400 006<br><br>
+        Tue – Sun<br>
+        7:00 PM – Midnight<br><br>
+        +91 22 6611 7890
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Aurum Fine Dining. All rights reserved.</p>
+    <span class="footer-built">Website by [Your Name / Studio]</span>
+  </div>
+</footer>
+
+<div id="toast" style="display:none;position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);padding:1rem 2rem;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;z-index:999;font-family:var(--sans);font-weight:500;"></div>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.menu-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Reservation toast
+  function handleReservation(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.textContent = 'Reservation request received — we\'ll confirm within 2 hours';
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 4000);
+  }
+</script>
+</body>
+</html>
